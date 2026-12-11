@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#174f3b">
+  <title>DineMap — Discover Food. Explore Places.</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- NAVIGATION BAR -->
+  <header class="site-header">
+    <nav class="nav container">
+
+      <a class="brand" href="#home">
+        <span class="brand-mark">◉</span>
+        <span>DineMap</span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle"
+        aria-label="Open navigation">
+        <span></span><span></span><span></span>
+      </button>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#restaurants">Explore</a>
+        <a href="#map">Nearby &amp; Far</a>
+        <a href="#restaurants">Explore India</a>
+        <a href="#features">Budget Finder</a>
+        <a href="#features">Smart Route</a>
+        <a href="#features">AI Assistant</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="btn btn-quiet" data-auth="signin">
+          Sign In
+        </button>
+
+        <button class="btn btn-primary btn-small" data-auth="signup">
+          Get Started
+        </button>
+
+        <button class="avatar" data-auth="signin">♙</button>
+      </div>
+
+    </nav>
+  </header>
+
+
+  <main>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+
+      <div class="hero-shade"></div>
+
+      <div class="hero-content container">
+
+        <p class="eyebrow">
+          DISCOVER • EXPLORE • EAT
+        </p>
+
+        <h1>
+          Discover Food.<br>
+          Explore Places.
+        </h1>
+
+        <p class="hero-copy">
+          Find restaurants around you, discover your favourite dishes,
+          explore cuisines, and find the perfect place to eat.
+        </p>
+
+        <!-- SEARCH BAR -->
+        <form class="search-panel" id="searchForm">
+
+          <label class="search-field">
+            <span class="field-icon">⌕</span>
+
+            <input
+              id="foodSearch"
+              type="search"
+              placeholder="Search dishes, cuisines, or restaurants..."
+              aria-label="Search dishes, cuisines, or restaurants">
+          </label>
+
+          <label class="search-field location-field">
+            <span class="field-icon">⌖</span>
+
+            <input
+              id="locationSearch"
+              type="text"
+              placeholder="Enter location / City..."
+              aria-label="Enter location or city">
+
+            <button
+              type="button"
+              class="locate-btn"
+              id="locateBtn">
+              ◎
+            </button>
+          </label>
+
+          <button class="btn btn-search" type="submit">
+            ⌕ Explore Restaurants
+          </button>
+
+        </form>
+
+        <div class="hero-note">
+          ✦ Discover restaurants and dishes across India
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- CUISINE FILTERS AND RESTAURANTS -->
+    <section class="discovery-section container" id="restaurants">
+
+      <div class="filter-rail" id="cuisineFilters">
+
+        <button class="filter-chip active"
+          data-cuisine="All Cuisines">
+          ✣ All Cuisines
+        </button>
+
+        <button class="filter-chip" data-cuisine="North Indian">
+          🍛 North Indian
+        </button>
+
+        <button class="filter-chip" data-cuisine="South Indian">
+          🥥 South Indian
+        </button>
+
+        <button class="filter-chip" data-cuisine="Bengali">
+          🐟 Bengali
+        </button>
+
+        <button class="filter-chip" data-cuisine="Chinese">
+          🥢 Chinese
+        </button>
+
+        <button class="filter-chip" data-cuisine="Street Food">
+          🌮 Street Food
+        </button>
+
+        <button class="filter-chip" data-cuisine="Cafe">
+          ☕ Cafes &amp; Bakeries
+        </button>
+
+        <button class="filter-chip" data-cuisine="Italian">
+          🍝 Italian
+        </button>
+
+        <button class="filter-chip" data-cuisine="Fast Food">
+          🍔 Fast Food
+        </button>
+
+        <button class="filter-chip" data-cuisine="Fine Dining">
+          ✧ Fine Dining
+        </button>
+
+        <button class="filter-chip" data-cuisine="Budget Friendly">
+          ₹ Budget Friendly
+        </button>
+
+        <button class="filter-chip" data-cuisine="Rooftop">
+          ☀ Rooftops
+        </button>
+
+      </div>
+
+
+      <!-- RESTAURANT HEADING -->
+      <div class="section-heading">
+        <h2>Curated Dining Near You</h2>
+
+        <p>
+          Discover restaurants, explore their menus,
+          and find the food you love.
+        </p>
+      </div>
+
+
+      <div class="results-meta">
+        <span id="resultsCount">6 handpicked places</span>
+        <button id="clearSearch" class="text-button">
+          Clear filters
+        </button>
+      </div>
+
+
+      <!-- RESTAURANT CARDS GENERATED BY JAVASCRIPT -->
+      <div class="restaurant-grid" id="restaurantGrid"></div>
+
+      <div class="empty-state" id="emptyState" hidden>
+        <h3>No matching restaurants yet</h3>
+        <p>Try another dish, cuisine, or location.</p>
+
+        <button class="btn btn-primary" id="resetResults">
+          Show all restaurants
+        </button>
+      </div>
+
+    </section>
+
+
+    <!-- INTERACTIVE MAP SECTION -->
+    <section class="map-section" id="map">
+
+      <div class="container">
+
+        <div class="section-heading">
+          <h2>Explore Your City Visually</h2>
+
+          <p>
+            Find restaurants around you with our interactive dining map.
+          </p>
+        </div>
+
+
+        <div class="map-layout">
+
+          <!-- LEFT SIDE MAP -->
+          <div class="map-preview">
+
+            <div class="map-canvas" id="mapCanvas">
+
+              <svg class="map-art"
+                viewBox="0 0 620 360"
+                preserveAspectRatio="xMidYMid slice">
+
+                <rect width="620" height="360" fill="#edf1e8"/>
+
+                <path
+                  d="M-20 54 C90 20 130 110 220 72 S380 22 650 80"
+                  fill="none"
+                  stroke="#ffffff"
+                  stroke-width="24"/>
+
+                <path
+                  d="M40 380 C90 260 180 260 240 180 S380 140 650 -20"
+                  fill="none"
+                  stroke="#ffffff"
+                  stroke-width="28"/>
+
+                <path
+                  d="M-20 270 L650 190 M100 -20 L190 390 M420 -20 L350 390"
+                  stroke="#ffffff"
+                  stroke-width="13"
+                  fill="none"/>
+
+                <g fill="#d3e1d0">
+                  <circle cx="160" cy="120" r="25"/>
+                  <circle cx="470" cy="190" r="35"/>
+                  <circle cx="210" cy="310" r="22"/>
+                </g>
+
+              </svg>
+
+              <div class="map-label label-one">
+                PARK STREET
+              </div>
+
+              <div class="map-label label-two">
+                CAMAC ST
+              </div>
+
+              <!-- RESTAURANT POPUP -->
+              <div class="map-popup" id="mapPopup">
+
+                <img id="popupImage" src="" alt="">
+
+                <div>
+                  <strong id="popupName">
+                    The Spice Pavilion
+                  </strong>
+
+                  <small id="popupInfo">
+                    ★ 4.8 · Biryani available
+                  </small>
+                </div>
+
+              </div>
+
+              <!-- ZOOM CONTROLS -->
+              <div class="map-controls">
+                <button id="zoomIn">+</button>
+                <button id="zoomOut">−</button>
+              </div>
+
+            </div>
+
+            <div class="map-legend">
+              <span>DineMap restaurant locations</span>
+              <span>Demo map · Kolkata</span>
+            </div>
+
+          </div>
+
+
+          <!-- RIGHT SIDE CONTENT -->
+          <div class="map-copy">
+
+            <span class="mini-kicker">
+              YOUR NEXT GREAT MEAL
+            </span>
+
+            <h3>
+              Plan Your<br>
+              Culinary Route
+            </h3>
+
+            <p>
+              Discover restaurants along your route,
+              explore nearby dining options, filter by
+              budget, and find your favourite food destinations.
+            </p>
+
+            <button class="btn btn-primary" id="openMap">
+              Open Interactive Map →
+            </button>
+
+            <p class="map-disclaimer">
+              Restaurant pins and availability shown here
+              use demonstration data.
+            </p>
+
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+
+
+    <!-- ADDITIONAL FEATURES -->
+    <section class="features-section container" id="features">
+
+      <button class="feature-card" data-feature="Smart Route">
+
+        <span class="feature-icon">⌁</span>
+
+        <span class="feature-text">
+          <strong>Smart Route</strong>
+
+          <small>
+            Discover restaurants along your journey
+            and find convenient dining destinations.
+          </small>
+        </span>
+
+        <span class="feature-arrow">↗</span>
+
+      </button>
+
+
+      <button class="feature-card" data-feature="Budget Finder">
+
+        <span class="feature-icon coin">₹</span>
+
+        <span class="feature-text">
+          <strong>Budget Finder</strong>
+
+          <small>
+            Find restaurants that match your
+            preferred dining budget.
+          </small>
+        </span>
+
+        <span class="feature-arrow">↗</span>
+
+      </button>
+
+
+      <button class="feature-card ai-card" data-feature="AI Assistant">
+
+        <span class="feature-icon robot">✧</span>
+
+        <span class="feature-text">
+          <strong>AI Assistant</strong>
+
+          <small>
+            Get intelligent food recommendations
+            based on your preferences.
+          </small>
+        </span>
+
+        <span class="feature-arrow">↗</span>
+
+      </button>
+
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+  <footer class="footer">
+
+    <div class="container">
+
+      <div class="footer-grid">
+
+        <div class="footer-brand">
+
+          <a class="brand" href="#home">
+            <span class="brand-mark">◉</span>
+            <span>DineMap</span>
+          </a>
+
+          <p>Discover Food. Explore Places.</p>
+
+          <small>
+            Your guide to memorable meals and
+            wonderful places to eat.
+          </small>
+
+        </div>
+
+
+        <div>
+          <h4>Explore</h4>
+          <a href="#map">Nearby Restaurants</a>
+          <a href="#restaurants">Top Cities</a>
+          <a href="#restaurants">Cuisines</a>
+          <a href="#restaurants">Trending Dishes</a>
+        </div>
+
+
+        <div>
+          <h4>Features</h4>
+          <a href="#features">Smart Route</a>
+          <a href="#features">Budget Finder</a>
+          <a href="#features">AI Assistant</a>
+          <a href="#features">Travel Planner</a>
+        </div>
+
+
+        <div>
+          <h4>Company</h4>
+          <a href="#footer-about">About Us</a>
+          <a href="#footer-about">Careers</a>
+          <a href="#footer-about">Press</a>
+          <a href="mailto:hello@dinemap.example">Contact</a>
+        </div>
+
+      </div>
+
+
+      <div class="footer-bottom">
+        <span>© 2026 DineMap. All rights reserved.</span>
+        <span>Made for food lovers ♥</span>
+      </div>
+
+    </div>
+
+  </footer>
+
+
+  <!-- RESTAURANT DETAILS POPUP -->
+  <dialog class="detail-dialog" id="detailDialog">
+
+    <button class="dialog-close" data-close>
+      ×
+    </button>
+
+    <div id="dialogContent"></div>
+
+  </dialog>
+
+
+  <!-- SIGN IN / SIGN UP POPUP -->
+  <dialog class="detail-dialog auth-dialog" id="authDialog">
+
+    <button class="dialog-close" data-close>
+      ×
+    </button>
+
+    <div class="auth-content">
+
+      <span class="brand-mark">◉</span>
+
+      <h2 id="authTitle">Welcome to DineMap</h2>
+
+      <p>
+        Save your favourite places and make every meal memorable.
+      </p>
+
+      <form id="authForm">
+
+        <input
+          type="email"
+          placeholder="Email address"
+          required>
+
+        <input
+          type="password"
+          placeholder="Password"
+          required>
+
+        <button class="btn btn-primary" type="submit">
+          Continue
+        </button>
+
+      </form>
+
+      <small class="demo-note">
+        Demo interface — account services are not connected yet.
+      </small>
+
+    </div>
+
+  </dialog>
+
+
+  <div class="toast" id="toast" role="status"></div>
+
+
+  <!-- JAVASCRIPT -->
+  <script src="script.js"></script>
+
+</body>
+</html>
